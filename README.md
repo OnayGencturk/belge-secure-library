@@ -6,7 +6,7 @@
 
 Bring personal workspaces, shared libraries and project sub-libraries together, with access for the right people and Bsecure-encrypted storage. Connect from Belge Secure Office or use the Library browser interface. Keep the server and storage where your organisation needs them.
 
-> **Development preview â€” not a finished product.** This software is still being designed and developed. It may contain defects or security vulnerabilities and may lose data or produce incorrect results. It is provided as is, without warranties or legal assurance to the extent permitted by law. Assess suitability, keep independent backups and verify important results. Read the [licence and development-stage terms](LICENSE) before accepting them or exercising the licensed permissions. Mandatory legal rights remain protected.
+> **Development preview — not a finished product.** This software is still being designed and developed. It may contain defects or security vulnerabilities and may lose data or produce incorrect results. It is provided as is, without warranties or legal assurance to the extent permitted by law. Assess suitability, keep independent backups and verify important results. Read the [licence and development-stage terms](LICENSE) before accepting them or exercising the licensed permissions. Mandatory legal rights remain protected.
 
 ![Personal and shared areas in Belge Secure Library](docs/images/library-light.jpg)
 
@@ -79,7 +79,7 @@ Library is a separate server product in development. The current Office and Encr
 
 This workflow does not currently include live simultaneous co-editing. Revision conflicts must be reviewed rather than silently overwriting another user's document. No NIS2/CRA certification, independent security-audit result or unhackability guarantee is claimed.
 
-[Office](https://github.com/OnayGencturk/belge-secure-office) Â· [Encryptor](https://github.com/OnayGencturk/belge-secure-encryptor) Â· [Library guide](docs/USER-GUIDE.md)
+[Office](https://github.com/OnayGencturk/belge-secure-office) · [Encryptor](https://github.com/OnayGencturk/belge-secure-encryptor) · [Library guide](docs/USER-GUIDE.md)
 
 ## Use and support
 
