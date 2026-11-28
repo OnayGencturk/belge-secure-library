@@ -1,0 +1,121 @@
+BELGE SECURE FREE USE AND FREE DISTRIBUTION LICENCE 1.1
+14 November 2026
+
+Existing copyright notice retained:
+Copyright (c) 2026 BelgeSecure PDF contributors.
+Copyright notices identifying other respective rights holders remain applicable.
+
+1. Scope and reserved rights
+This licence applies only to original code in Belge Secure Office, Docs,
+Sheets, Slides, Notes, Encryptor and Library, and BelgeSecure PDF, to the extent the
+relevant rights holders are entitled to license that code. It covers copies,
+modifications and derivative versions of that code, including covered code
+incorporated into another product. It does not claim rights over independently
+created software merely because it performs similar functions.
+Third-party code, libraries and assets retain their own licences. Nothing here
+restricts rights granted independently under those licences or grants rights
+that a Belge Secure rights holder does not possess. Documents and other user
+files processed or produced with the software are outside this licence.
+No rights are granted beyond the express permissions below and rights that
+applicable law independently provides.
+
+2. Free use
+Individuals and organisations may use the software free of charge, without a
+time limit, for personal, educational, professional and internal business work.
+Earning income from documents or other work produced using the software is
+permitted. This does not authorise selling the software, paid access to its
+functionality, or incorporating covered code into a paid product or service.
+
+3. Inspection, modification and the free distribution chain
+Original covered code may be inspected, copied and modified. Copies and
+derivative versions may be distributed only free of charge, under this licence,
+with the same rights of free use and free distribution for each recipient.
+Redistributors must preserve the licence, copyright notices and attribution,
+identify modifications, and pass these conditions on to subsequent recipients.
+They may not add fees or impose terms that remove those rights or permit sales.
+Source inspection is subject to source actually being made available; this
+licence does not represent that an unpublished source repository is accessible.
+
+4. Mandatory attribution
+Copies, derivative distributions and products incorporating covered code must
+clearly credit Belge Secure and the applicable original project. They must
+retain author and contributor notices, include the applicable original project
+URL and this licence, and identify the changes and their maker. Attribution
+must be reasonably accessible in accompanying documentation and, where an
+About, Credits or Licences screen exists, in that screen. Renaming or rebranding
+does not remove these duties. Attribution does not imply endorsement or grant
+rights to use a trademark as the identity of an unofficial product.
+Original project: https://github.com/OnayGencturk/belge-secure-office
+Application repositories are linked from that project.
+
+5. No sales, paid incorporation or paid access
+Covered software, covered code and their modified or derivative versions may
+not be sold or licensed for payment. They may not be incorporated, in whole
+or in part, into a product, bundle, subscription or service for which access
+to the covered software or its functionality requires payment. Download,
+activation, licence and access fees are prohibited. Indirect charging, a
+different name, a wrapper, or a nominally free component inside a required
+paid offer does not avoid this prohibition.
+Optional support, training or consulting may be paid only if it is genuinely
+separate and is not a condition of accessing or using the software. Donations
+must remain voluntary and must not purchase software access or functionality.
+Normal internal business use under section 2 remains permitted.
+
+6. Breach and profits attributable to infringement
+Permissions are conditional on compliance. An act outside these permissions
+is not authorised by this licence. Paying a claim or surrendering profits does
+not buy a commercial licence, cure a breach or authorise continued paid use.
+To the extent applicable law permits, a person who unlawfully commercialises
+covered code must account for that activity and surrender to the entitled
+rights holders the net profits attributable to the infringement. Rights
+holders reserve the right to seek cessation, an accounting, recovery of such
+profits, compensation and recoverable enforcement costs through lawful means.
+The attributable amount, entitlement, available remedies and enforcement are
+subject to applicable law and, if disputed, determination by a competent court.
+This clause does not assert ownership of unrelated revenue, impose an automatic
+transfer of all business profits, permit double recovery for the same loss,
+or authorise self-help collection or access to another person's accounts.
+
+7. Development-stage software; no warranties or legal assurance
+The software is in design and development. It is a preview, not a finished or
+independently certified product. Features, formats and compatibility may change.
+It can contain defects or security vulnerabilities, fail to start or recover,
+lose or alter data, or produce incomplete or incorrect results. Encryption
+does not guarantee protection against every threat, and lost passwords may
+make protected files permanently inaccessible.
+To the fullest extent applicable law permits, the software is provided AS IS
+and AS AVAILABLE, without express or implied warranties, including fitness
+for a purpose, reliability, availability, security, compatibility or
+non-infringement. No legal advice, legal compliance, evidentiary effect,
+signature validity, regulatory acceptance or particular security outcome is
+promised. Product descriptions and examples do not create those guarantees.
+Users must assess suitability, retain independent backups and verify important
+documents, exports, signatures and protection results before relying on them.
+Use of the software does not replace independent professional advice.
+
+8. Responsibility and mandatory rights
+To the fullest extent applicable law permits, rights holders and contributors
+are not liable for losses arising from use of or inability to use the software,
+including data loss, business interruption and consequential losses.
+Nothing excludes liability or removes rights where applicable law prohibits
+that exclusion, including mandatory consumer rights and liability for conduct
+that cannot lawfully be disclaimed. A development-stage notice does not itself
+override those mandatory rules.
+
+9. Notice and acceptance
+The licence and development-stage warning must be available before a user
+accepts them. Where a valid agreement is required, the distributor must obtain
+acceptance through a legally effective process rather than treating hidden
+terms as accepted. Exercising the licensed permissions signifies acceptance
+to the extent recognised by applicable law. A person who does not accept may
+not exercise permissions that depend on this licence; independently existing
+statutory rights are unaffected. This text alone does not implement an installer
+checkbox or prove that a particular user validly accepted an agreement.
+
+10. Language, versions and continuity
+The Turkish text of version 1.1 at licenses/LICENSE.tr.txt governs if the
+translations differ. Version 1.1 is prospective; it does not retrospectively
+revoke rights validly granted for earlier copies under an earlier licence.
+An invalid provision applies only to the extent lawfully enforceable; the
+remaining provisions continue where permitted. No additional commercial rights
+are created by that limitation. Third-party licences remain separate.

@@ -1,0 +1,109 @@
+BELGE SECURE ÜCRETSİZ KULLANIM VE ÜCRETSİZ DAĞITIM LİSANSI 1.1
+14 Kasım 2026
+
+Mevcut telif bildirimi korunur:
+Copyright (c) 2026 BelgeSecure PDF contributors.
+Diğer ilgili hak sahiplerini belirten telif bildirimleri de geçerlidir.
+
+1. Kapsam ve saklı haklar
+Bu lisans, ilgili hak sahiplerinin lisans vermeye yetkili olduğu ölçüde,
+Belge Secure Office, Docs, Sheets, Slides, Notes, Encryptor, Library ve BelgeSecure PDF
+içerisindeki özgün kodu kapsar. Bu kodun kopyaları, değişiklikleri, türevleri
+ve başka bir ürüne dahil edilen kapsamdaki kod da bu koşullara tabidir.
+Yalnızca benzer işlevleri olduğu için bağımsız yazılımlar üzerinde hak iddia
+edilmez. Üçüncü taraf kod, kütüphane ve varlıkların kendi lisansları korunur;
+bu lisans onların bağımsız olarak verdiği hakları kısıtlamaz ve hak sahibi
+olunmayan bir konuda izin vermez. İşlenen veya üretilen kullanıcı dosyaları
+kapsam dışıdır. Açık izinler ve kanundan doğan haklar dışında hak verilmez.
+
+2. Ücretsiz kullanım
+Kişiler ve kuruluşlar yazılımı kişisel, eğitim, mesleki ve kurum içi işlerde
+süresiz ve ücretsiz kullanabilir. Yazılımla üretilen belge ve işlerden gelir
+elde edilebilir. Bu izin yazılımı satma, işlevlerine ücretli erişim sağlama
+veya kapsamdaki kodu ücretli ürün ya da hizmete dahil etme izni vermez.
+
+3. İnceleme, değiştirme ve ücretsiz dağıtım zinciri
+Kapsamdaki özgün kod incelenebilir, kopyalanabilir ve değiştirilebilir.
+Kopyalar ve türevler ancak ücretsiz, bu lisansla ve sonraki her alıcıya aynı
+ücretsiz kullanım ve ücretsiz dağıtım hakları korunarak dağıtılabilir.
+Lisans, telif ve atıf bildirimleri korunmalı; değişiklikler belirtilmeli ve
+koşullar sonraki alıcılara aktarılmalıdır. Bu hakları kaldıran veya satışa
+izin veren ek koşullar ve ücretler konulamaz. Kaynak inceleme imkânı kaynağın
+fiilen sunulmasına bağlıdır; bu metin yayımlanmamış koda erişim vaadi değildir.
+
+4. Zorunlu atıf
+Kopyalar, türev dağıtımlar ve kapsamdaki kodu içeren ürünler Belge Secure'e
+ve ilgili özgün projeye açıkça atıf vermelidir. Yazar ve katkıcı bildirimleri
+korunmalı; ilgili özgün proje bağlantısı ve bu lisans eklenmeli; değişiklikler
+ve bunları yapan kişi belirtilmelidir. Atıf belgelerde, varsa Hakkında, Katkılar
+veya Lisanslar ekranında makul biçimde erişilebilir olmalıdır. Yeniden
+adlandırma atıf zorunluluğunu kaldırmaz. Atıf resmî onay veya marka hakkı vermez.
+Özgün proje: https://github.com/OnayGencturk/belge-secure-office
+Uygulama depolarına bu projeden bağlantı verilir.
+
+5. Satış, ücretli ürüne dahil etme ve ücretli erişim yasağı
+Kapsamdaki yazılım, kod ve değiştirilmiş ya da türev sürümleri satılamaz,
+ücret karşılığında lisanslanamaz. Tamamı veya bir bölümü, kapsamdaki yazılıma
+veya işlevlerine erişimin ödemeye bağlı olduğu ürün, paket, abonelik veya
+hizmete dahil edilemez. İndirme, etkinleştirme, lisans ve erişim ücreti
+alınamaz. Dolaylı ücretlendirme, başka ad, sarmalayıcı veya zorunlu ücretli
+paketin nominal olarak ücretsiz bir parçası olmak bu yasağı ortadan kaldırmaz.
+Destek, eğitim ve danışmanlık ancak gerçekten ayrı ve yazılıma erişim ya da
+kullanım için zorunlu olmayan isteğe bağlı hizmetlerse ücretli olabilir.
+Bağışlar gönüllü olmalı; yazılıma veya işlevlerine erişim satın almamalıdır.
+İkinci maddedeki normal kurum içi kullanım serbesttir.
+
+6. İhlal ve ihlale atfedilebilen kazanç
+İzinler koşullara uyulmasına bağlıdır; izin dışındaki bir işlem yetkisizdir.
+Tazminat veya kazanç iadesi ticari lisans satın alınması, ihlalin giderilmesi
+ya da ücretli kullanımın sürdürülmesi izni anlamına gelmez.
+Uygulanacak hukukun izin verdiği ölçüde, kapsamdaki kodu hukuka aykırı biçimde
+ticarileştiren kişi bu faaliyetinin hesabını vermek ve ihlale atfedilebilen
+net kazancı hak sahibi olan kişilere iade etmekle yükümlüdür. Hak sahipleri
+ihlalin durdurulmasını, hesap verilmesini, bu kazancın iadesini, tazminatı ve
+hukuken tahsil edilebilen takip giderlerini yasal yollarla talep edebilir.
+Tutar, hak sahipliği, başvurulabilecek yollar ve tahsil uygulanacak hukuka,
+uyuşmazlık varsa yetkili mahkemenin belirlemesine tabidir. Bu madde ilgisiz
+gelirlere el koymaz, tüm işletme kârını otomatik olarak devretmez, aynı zarar
+için mükerrer tahsilata veya başkasının hesaplarına müdahaleye izin vermez.
+
+7. Geliştirme aşaması; garanti ve hukuki güvence verilmemesi
+Yazılım tasarım ve geliştirme aşamasındadır. Bir önizlemedir; tamamlanmış veya
+bağımsız olarak sertifikalanmış ürün değildir. İşlevler, biçimler ve uyumluluk
+değişebilir. Hata veya güvenlik açığı içerebilir; açılmayabilir, kurtarma
+başarısız olabilir, veri kaybolabilir veya değişebilir; sonuçlar eksik ya da
+yanlış olabilir. Şifreleme her tehdide karşı koruma garantisi değildir;
+kaybolan parolalar dosyalara kalıcı olarak erişilememesine neden olabilir.
+Hukuken izin verilen en geniş ölçüde yazılım OLDUĞU GİBİ ve MEVCUT OLDUĞU
+ÖLÇÜDE sunulur. Belirli amaca uygunluk, güvenilirlik, erişilebilirlik,
+güvenlik, uyumluluk ve hak ihlali bulunmaması dahil açık veya zımni garanti
+verilmez. Hukuki danışmanlık, mevzuata uygunluk, delil etkisi, imza geçerliliği,
+düzenleyici kabul veya belirli güvenlik sonucu taahhüt edilmez. Tanıtımlar ve
+örnekler bu garantileri yaratmaz. Kullanıcı uygunluğu değerlendirmeli,
+bağımsız yedek tutmalı ve önemli belge, çıktı, imza ve koruma sonuçlarını
+dayanak almadan önce doğrulamalıdır. Yazılım uzman görüşünün yerine geçmez.
+
+8. Sorumluluk ve emredici haklar
+Uygulanacak hukukun izin verdiği en geniş ölçüde hak sahipleri ve katkılarda
+bulunanlar yazılımın kullanımından veya kullanılamamasından doğan veri kaybı,
+iş kesintisi ve dolaylı zararlar dahil kayıplardan sorumlu tutulmaz.
+Kanunen kaldırılamayan sorumluluklar ve zorunlu tüketici hakları korunur;
+hukuken sorumluluk dışı bırakılamayan davranışlar da bu istisnaya dahildir.
+Yazılımın geliştirme aşamasında olması tek başına emredici kuralları kaldırmaz.
+
+9. Bilgilendirme ve kabul
+Lisans ve geliştirme uyarısı kabulden önce erişilebilir olmalıdır. Geçerli
+sözleşme kabulü gereken durumlarda dağıtıcı hukuken geçerli kabul süreci
+sağlamalı; gizli koşulları kabul edilmiş saymamalıdır. Lisanslı izinlerin
+kullanılması ancak uygulanacak hukukun tanıdığı ölçüde kabul anlamına gelir.
+Kabul etmeyen kişi bu lisansa bağlı izinlerden yararlanamaz; kanundan bağımsız
+olarak doğan haklar korunur. Bu metin tek başına kurucuya bir onay kutusu
+eklemez veya belirli bir kişinin geçerli kabul verdiğini ispatlamaz.
+
+10. Dil, sürümler ve devamlılık
+Çeviriler arasında fark varsa 1.1 sürümünün bu Türkçe metni esas alınır.
+Sürüm 1.1 ileriye dönüktür; eski kopyalar için önceki lisansla geçerli olarak
+verilmiş hakları geriye dönük olarak kaldırmaz. Geçersiz bir hüküm ancak
+hukuken uygulanabildiği ölçüde uygulanır; kalan hükümler hukukun izin verdiği
+ölçüde devam eder. Bu sınırlandırma ek ticari hak yaratmaz.
+Üçüncü taraf lisansları ayrı kalır.
