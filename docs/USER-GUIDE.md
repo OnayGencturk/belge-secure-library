@@ -20,6 +20,14 @@ Managed documents are encrypted at rest using the family's Bsecure engine. The a
 
 An authorised administrator manages users, roles, areas, quotas, storage, HTTPS trust, sign-in/MFA policy and the optional IP allowlist. Backups, retention, recovery, signed updates and activity controls belong in administration. Configure the required operating-system identities and protected keys before treating a deployment as ready for real documents.
 
+## Set up access and encrypted storage
+
+1. In Library administration, choose the sign-in policy. Options include TOTP at every sign-in, once daily, trusted-device access and password-only access. Review device trust and revocation under the organisation’s policy. With an organisation-hosted Keycloak deployment, user accounts stay with that identity service.
+2. In the shared area, assign the appropriate **Owner**, **Editor** or **Reader** access. Editors can return document changes to the space. Readers can open documents where granted access. Review membership when responsibilities change.
+3. Configure the document store for the area. Library can place Bsecure-encrypted document objects on a separate disk or administrator-mounted network storage. The catalog and protected service keys remain on the Library server. The authorised service uses its keys to serve permitted documents over HTTPS.
+
+These controls support access, confidentiality and recoverability objectives under frameworks such as GDPR and NIS2. Include configuration, access review, retention and recovery in the organisation’s own procedures and assess the applicable obligations.
+
 ## Recovery and continuing operation
 
 Keep independent recovery material for documents, keys, identity and deployment configuration. Store the backup separately and plan how to restore to an unused destination. Review security/service warnings and failed sign-ins in the available administration views. A backup or successful sign-in alone does not establish compliance or complete security.

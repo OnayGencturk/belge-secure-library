@@ -61,6 +61,8 @@ Choose an MFA policy suited to the deployment: every sign-in, once a day, truste
 
 An optional IP allowlist can restrict connecting clients to selected IPs or ranges. Review the administrator-access safeguards when applying it. The network policy complements authentication and document permissions; it does not replace them.
 
+[Set up sign-in policy, space roles and a separate encrypted document store](docs/USER-GUIDE.md#set-up-access-and-encrypted-storage).
+
 ## Keep an operating plan with the documents
 
 Configure encrypted backups, retention and cleanup from administration. Preview the affected content before an applicable maintenance action, follow its status and keep recovery material separate from the server. A repository backup alone is not a replacement for the keys, identity information and configuration needed to recover the full service.
