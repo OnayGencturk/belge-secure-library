@@ -17,6 +17,8 @@ Bring personal workspaces, shared libraries and project sub-libraries together, 
 
 </details>
 
+[Open the illustrated Library guide](docs/STEP-BY-STEP.md) to save from Office, review encrypted revisions, restore a backup, and set up MFA, roles and storage. Available in English, Türkçe, Français, Nederlands (BE) and Deutsch.
+
 ## A space for each kind of work
 
 Keep an individual area for personal work, a shared area for the team and sub-libraries for projects or departments. Members see the areas they are permitted to use. Owners, editors and readers have different responsibilities; opening a document does not grant permission to replace it.
@@ -74,6 +76,10 @@ Signed-update review and rollback are available through the configured maintenan
 Belge Secure Library is being developed with NIS2 cybersecurity objectives and GDPR data-protection principles in mind. Bsecure-encrypted storage, access controls, configurable authentication, security events, retention and recovery controls help organisations build their own data-protection processes around documents.
 
 Self-hosting lets you choose where the service and documents are stored. Compliance also depends on your deployment, access policies, retention decisions and organisational procedures. The software alone does not establish legal compliance or certification.
+
+With an organisation-hosted Keycloak deployment, user accounts and authentication stay with the organisation’s identity service. Office signs in through the browser with OpenID Connect and PKCE. Library keeps memberships, roles and document metadata in its local catalogue under server permissions. With a separate disk or administrator-mounted network store, document objects are Bsecure-encrypted and the local catalogue and service keys stay on the Library server. Changes to a space’s storage target apply to new saves. Existing versions stay in their original locations.
+
+[How protection works across the Belge Secure family](https://github.com/OnayGencturk/belge-secure-office/blob/main/docs/SECURITY-AND-PRIVACY.md).
 
 ## Before you deploy
 

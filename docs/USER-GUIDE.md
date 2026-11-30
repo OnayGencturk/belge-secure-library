@@ -1,5 +1,7 @@
 # Working with Belge Secure Library
 
+[Open the illustrated Library guide](STEP-BY-STEP.md) for saving, restoring, MFA, roles and separate document storage.
+
 ## Choose the server and keep local work available
 
 Library is installed separately on a suitable Windows or Linux server. Office is the client; its Personal local and Business local modes remain available. Ask the server administrator for the HTTPS address, identity configuration and certificate-trust setup.
