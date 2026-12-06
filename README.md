@@ -2,6 +2,8 @@
 
 <img src="docs/images/library-logo.png" width="88" alt="Belge Secure Library">
 
+**Library server setup** · [Windows and Linux deployment guide](docs/INSTALLATION.md) · [Download availability](https://www.belgesecureoffice.com/download/). The public Library server installer is not available yet.
+
 **Protect your team's documents. Keep your data on a server you control.**
 
 Bring personal workspaces, shared libraries and project sub-libraries together, with access for the right people and Bsecure-encrypted storage. Connect from Belge Secure Office or use the Library browser interface. Keep the server and storage where your organisation needs them.
