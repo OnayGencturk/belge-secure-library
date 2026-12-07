@@ -10,30 +10,30 @@ Bu el kitabı yeni bir Library sunucusu kuran yönetici içindir. Başka birinin
 
 ### 1. Kurulumdan önce
 
-Önce hangi bilgisayarın Library sunucusu, hangisinin Office bilgisayarı olacağını belirleyin. Sunucuya yönetici olarak, kimlik paneline de kimlik yöneticisi olarak giriş yapabildiğinizi kontrol edin. İki hizmetin tam HTTPS adresini ve kurulum hedeflerini aşağıdaki adımlarda yanınızda tutun.
+Library’yi ve kimlik hizmetini aynı bilgisayara kurun. Bu el kitabındaki Windows ve Linux örnekleri tek sunucu kullanır. Sunucuda yönetici erişiminizi ve kurulum klasörlerini hazırlayın. Office’i sunucudan veya ağdaki başka bir bilgisayardan bağlayabilirsiniz.
 
 **Alan adı almadan kurabilirsiniz.** Library, giriş ve MFA doğrulaması için ayrı bir kimlik hizmeti kullanır. Bu sürümde hizmeti sağlayan bileşen Keycloak’tur. `realm`, o hizmette Library’ye ayrılan kullanıcı ve giriş ayarları alanıdır; internetteki alan adı değildir.
 
 1. **Sunucunun adresini bulun.** Windows’ta `ipconfig /all` çalıştırın. Etkin Ethernet veya Wi-Fi bağdaştırıcısının **IPv4 Adresi**, **Varsayılan Ağ Geçidi** ve **Fiziksel Adres** değerlerini bulun. Linux’ta `ip -br -4 addr show up` ile adresi, `ip route show default` ile ağ arayüzünü, `ip link show ARAYÜZ` ile MAC adresini okuyun. VPN ve sanal bağdaştırıcıları atlayın. `127.0.0.1` yalnız aynı bilgisayara aittir.
 2. **Adresi sabitleyin.** Yönlendiricide veya kurumun DHCP sunucusunda **DHCP Rezervasyonu / Statik Kiralama** bölümünü açın. Etkin bağdaştırıcının MAC adresine bir IP ayırın. Ağ yöneticiniz sabit IP atadıysa onu kullanın. Yeniden bağlandıktan sonra aynı IPv4 adresini gördüğünüzü ilk komutla doğrulayın.
-3. **İki hizmetin adresini yazın.** Aynı sunucudaysa ikisi aynı IP’yi farklı portlarla kullanabilir. Ayrı makinelerde her sunucunun kendi sabit IP’sini girin. Aşağıdaki değerleri ağınıza uyarlayın.
+3. **İki hizmetin adresini yazın.** Aşağıdaki IP ve DNS adları yalnızca örnektir. Her iki adreste de kendi sunucunuzun sabit yerel IP’sini veya ağdaki DNS adını kullanın. Library `9443`, kimlik hizmeti `8443` portunda çalışır. İsteğe bağlı iki sunuculu kurulumda her hizmetin kendi adresini kullanın.
 
 | Kurulum | Library HTTPS adresi | Kimlik sağlayıcı adresi |
 | --- | --- | --- |
-| Alan adı ile | `https://library.example:9443` | `https://id.example/realms/belge-library` |
-| Yerel IP ile | `https://192.168.10.20:9443` | `https://192.168.10.21:8443/realms/belge-library` |
+| Tek sunucu · yerel IP | `https://192.168.10.20:9443` | `https://192.168.10.20:8443/realms/belge-library` |
+| Tek sunucu · DNS adı | `https://library.example:9443` | `https://library.example:8443/realms/belge-library` |
 
 - **Hesapları ayırın.** Sunucu yöneticisi kurulumu yapar. Kimlik hizmeti yöneticisi Library alanını hazırlar. İlk Library yöneticisi, o alanda oluşturulan bir kullanıcıdır. Windows hizmet hesaplarını kurucu oluşturur. Linux için önceden ayrıcalıksız bir servis hesabı hazırlayın.
 - **Diskleri seçin.** Program, yapılandırma, yerel katalog/veri, korunan anahtarlar ve yedek için ayrı yeni hedefler kullanın. Windows’ta önerilen ProgramData yolunu veya standart kullanıcıların yazamadığı yerel NTFS üst klasörünü seçin. Katalog yerelde kalır. İsterseniz şifreli belgeler için ayrı disk, yedekler için bağımsız korumalı bir hedef seçin.
 - **Kimlik hizmeti eklentisini kurun.** Bu paket için sürüm `identity/policy-provider/manifest.json` dosyasında belirtilir. `bsecure-library-policy.jar` dosyasını Keycloak’un `providers/` dizinine, paketteki temaları `themes/` dizinine yerleştirin. Kullandığınız dağıtımın yeniden derleme/başlatma adımlarını tamamlayın. [Kimlik hizmeti eklenti kılavuzu](https://www.keycloak.org/server/configuration-provider)
 
-Kimlik hizmeti henüz yoksa ayrı bir sunucu uygulaması olarak kurun. Kalıcı veritabanını, HTTPS adresini ve ilk kimlik hizmeti yönetici hesabını hazırlayın. Yönetim konsoluna giriş yapabildiğinizi doğruladıktan sonra Library sihirbazına geçin. [Keycloak sunucu kurulumu](https://www.keycloak.org/server/configuration) · [Konteyner kurulumu](https://www.keycloak.org/server/containers)
+Kimlik hizmeti henüz yoksa Library ile aynı bilgisayara kurun. Kalıcı veritabanını, HTTPS adresini ve ilk kimlik hizmeti yönetici hesabını hazırlayın. Yönetim konsoluna giriş yapabildiğinizi doğruladıktan sonra Library sihirbazına geçin. [Keycloak sunucu kurulumu](https://www.keycloak.org/server/configuration) · [Konteyner kurulumu](https://www.keycloak.org/server/containers)
 
 **Uygulayın**
 
 İndirme klasöründe Windows için `Get-FileHash .\BelgeSecure-Library-0.1.0-Alpha1-Windows-x64.zip -Algorithm SHA256`, Linux için `sha256sum BelgeSecure-Library-0.1.0-Alpha1-Linux-x64.tar.gz` çalıştırın. Sonucu SHA256SUMS.txt içindeki aynı dosya adıyla karşılaştırın. Kimlik yöneticisinden yönetim konsolu adresini, yeni realm açma yetkisini ve varsa genel kök sertifikasını alın.
 
-Yeni Linux kimlik hizmeti kuruyorsanız aşağıdaki örneği uyarlayın. Boş, kalıcı bir PostgreSQL veritabanı ve yalnız o veritabanına yetkili bir hesap hazırlayın. Yönetici hesabıyla https://192.168.10.21:8443/admin/ adresine giriş yapınca devam edin.
+Yeni Linux kimlik hizmeti kuruyorsanız aşağıdaki örneği uyarlayın. Boş, kalıcı bir PostgreSQL veritabanı ve yalnız o veritabanına yetkili bir hesap hazırlayın. Yönetici hesabıyla https://192.168.10.20:8443/admin/ adresine giriş yapınca devam edin.
 
 Örnek yapılandırmayı conf/keycloak.conf dosyasına yazın. Değerleri ağınıza göre değiştirin. Veritabanı bilgilerini hizmetin korumalı ortamından verin. Eklenti ve temaları yerleştirdikten sonra derleyip başlatın. `KC_DB_USERNAME` / `KC_DB_PASSWORD`. [İlk yönetici hesabı](https://www.keycloak.org/server/bootstrap-admin-recovery)
 
@@ -41,7 +41,7 @@ Yeni Linux kimlik hizmeti kuruyorsanız aşağıdaki örneği uyarlayın. Boş, 
 # conf/keycloak.conf
 db=postgres
 db-url=jdbc:postgresql://db.internal.example:5432/keycloak
-hostname=https://192.168.10.21:8443
+hostname=https://192.168.10.20:8443
 https-port=8443
 https-certificate-file=/etc/identity/tls/server.crt
 https-certificate-key-file=/etc/identity/tls/server.key
@@ -65,7 +65,7 @@ Kurucuyu arşivden çıkan klasörden başlatınca tarayıcıda Library sihirbaz
 
 Windows veya Linux’ta depolama hedeflerini girip **Bağlantı** adımına ilerleyin. Library’nin adresini ve kimlik hizmetinin **realm dahil tam HTTPS adresini** girin. Library adresini kapsayan yerel sertifika üretin veya geçerli sertifika ve özel anahtarı içe aktarın.
 
-**Sihirbazda IP örneği.** **Library HTTPS adresi** alanına `https://192.168.10.20:9443`, **Dinleme adresi** alanına ağdaki Office bilgisayarları için `0.0.0.0`, **Port** alanına `9443` yazın. Office’te sunucu adresi olarak `https://192.168.10.20:9443` kullanılır. **Kimlik sağlayıcı adresi** `https://192.168.10.21:8443/realms/belge-library`, **Kimlik alanı (Realm)** `belge-library` olur. **Yerel sertifika** seçeneği Library’nin IP’sini kapsayan sertifikayı üretir. Sertifika içe aktaracaksanız IP, sertifikanın SAN alanında **IP adresi** olarak yer almalı. Kimlik hizmetinin sertifikası da kendi adresini kapsamalı.
+**Sihirbazda IP örneği.** **Library HTTPS adresi** alanına `https://192.168.10.20:9443`, **Dinleme adresi** alanına ağdaki Office bilgisayarları için `0.0.0.0`, **Port** alanına `9443` yazın. Office’te sunucu adresi olarak `https://192.168.10.20:9443` kullanılır. **Kimlik sağlayıcı adresi** `https://192.168.10.20:8443/realms/belge-library`, **Kimlik alanı (Realm)** `belge-library` olur. **Yerel sertifika** seçeneği Library’nin IP’sini kapsayan sertifikayı üretir. Sertifika içe aktaracaksanız IP, sertifikanın SAN alanında **IP adresi** olarak yer almalı. Kimlik hizmetinin sertifikası da kendi adresini kapsamalı.
 
 **Uygulayın**
 
@@ -133,9 +133,9 @@ Lisansı onaylayıp **Kur**’a basın. Windows yönetici onayı açılırsa bu 
 
 ```powershell
 Test-NetConnection 192.168.10.20 -Port 9443
-Test-NetConnection 192.168.10.21 -Port 8443
+Test-NetConnection 192.168.10.20 -Port 8443
 Invoke-RestMethod 'https://192.168.10.20:9443/_library/ready'
-Invoke-RestMethod 'https://192.168.10.21:8443/realms/belge-library/.well-known/openid-configuration' | Select-Object -ExpandProperty issuer
+Invoke-RestMethod 'https://192.168.10.20:8443/realms/belge-library/.well-known/openid-configuration' | Select-Object -ExpandProperty issuer
 ```
 
 **Güvenlik duvarı ve sertifika.** Örnekteki `192.168.10.0/24` yerine ağ yöneticinizin verdiği gerçek alt ağı yazın. Windows kuralını yalnız Library sunucusunda yönetici PowerShell’de çalıştırın. Linux’ta yalnız sunucunuz UFW kullanıyorsa UFW komutunu uygulayın. Kimlik sunucusunun `8443` portu için gerekiyorsa aynı kuralı o makinede ve o portla oluşturun. `BelgeSecure-Library-Root.crt` parmak izini aşağıdaki komutlardan biriyle hesaplayıp yönetim ekranındaki değerle karşılaştırın; sonra yalnız genel kök sertifikasını güven deposuna ekleyin.
@@ -368,30 +368,30 @@ This handbook is for the administrator setting up a new Library. If a Library al
 
 ### 1. Prepare the server and accounts
 
-Decide which computer will host Library and which will run Office. Check that you can sign in as server administrator and access the identity administration console. Keep both full HTTPS addresses and your chosen installation folders handy for the following steps.
+Install Library and the identity service on the same computer. The Windows and Linux examples in this handbook use one server. Prepare administrator access and the installation folders. You can connect Office from the server or another computer on the network.
 
 **A public domain is optional.** Library uses a separate identity service for sign-in and MFA. The component used by this release is Keycloak. A `realm` is the group of user accounts and sign-in settings dedicated to Library within that service.
 
 1. **Find the server’s LAN IPv4 address.** On Windows run `ipconfig /all` and note the active Ethernet or Wi-Fi adapter’s IPv4 address, default gateway and physical address. On Linux run `ip -br -4 addr show up` for the address, `ip route show default` for the interface and `ip link show INTERFACE` for its MAC address. Skip virtual and VPN adapters. On another computer, `127.0.0.1` points back to that computer.
 2. **Reserve the address.** In your router or DHCP console, open **DHCP reservation** or **Static lease** and reserve the address using the adapter’s MAC. Use the static IP assigned by your network administrator if one exists. Reconnect and confirm that the first command shows the same IPv4 address.
-3. **Record both addresses.** When both services run on one host, use the same IP with different ports. On separate hosts use each server’s fixed IP. Substitute your own values for the examples below.
+3. **Record both addresses.** The IP address and DNS name below are examples. Use your server’s fixed LAN IP or its DNS name in both addresses. Library listens on port `9443` and the identity service listens on port `8443`. If you choose two servers, use each service’s own address.
 
 | Setup | Library HTTPS address | Identity issuer |
 | --- | --- | --- |
-| DNS name | `https://library.example:9443` | `https://id.example/realms/belge-library` |
-| Private IP | `https://192.168.10.20:9443` | `https://192.168.10.21:8443/realms/belge-library` |
+| One server · private IP | `https://192.168.10.20:9443` | `https://192.168.10.20:8443/realms/belge-library` |
+| One server · DNS name | `https://library.example:9443` | `https://library.example:8443/realms/belge-library` |
 
 - The server administrator runs setup. The identity-service administrator prepares the realm. The first Library administrator is a user in that realm. Setup creates the two Windows service accounts. On Linux, prepare a dedicated unprivileged service account.
 - Choose separate new destinations for the application, configuration, local catalogue/data, protected keys and backup. On Windows, use the suggested ProgramData location or a protected parent on local NTFS. Keep the catalogue local. A separate document disk and an independent protected backup target can be selected.
 - Check the supported identity service version in `identity/policy-provider/manifest.json`. Install the supplied `bsecure-library-policy.jar` in its `providers/` directory and the supplied themes in `themes/`. Follow your distribution’s build and restart process. [Keycloak provider guide](https://www.keycloak.org/server/configuration-provider)
 
-If the identity service is missing, set it up separately with a persistent database, an HTTPS address and an initial identity service administrator. Confirm that you can open the identity administration console before moving on. [Keycloak server setup](https://www.keycloak.org/server/configuration) · [Container setup](https://www.keycloak.org/server/containers)
+If the identity service is missing, install it on the Library server with a persistent database, an HTTPS address and an initial identity service administrator. Confirm that you can open the identity administration console before moving on. [Keycloak server setup](https://www.keycloak.org/server/configuration) · [Container setup](https://www.keycloak.org/server/containers)
 
 **Do this**
 
 Run `Get-FileHash .\BelgeSecure-Library-0.1.0-Alpha1-Windows-x64.zip -Algorithm SHA256` on Windows or `sha256sum BelgeSecure-Library-0.1.0-Alpha1-Linux-x64.tar.gz` on Linux in the download directory and compare the result against the matching filename in SHA256SUMS.txt. Ask the identity administrator for the console address, permission to create a realm, and the verified public root certificate if applicable. For a new Linux identity service, adapt the example below.
 
-Prepare an empty persistent PostgreSQL database and a dedicated account limited to that database. Confirm you can sign in as the identity administrator at https://192.168.10.21:8443/admin/.
+Prepare an empty persistent PostgreSQL database and a dedicated account limited to that database. Confirm you can sign in as the identity administrator at https://192.168.10.20:8443/admin/.
 
 Put the example configuration in conf/keycloak.conf and adapt the values. Supply database credentials through the protected service environment. After installing the extension and themes, build and start the service. `KC_DB_USERNAME` / `KC_DB_PASSWORD`. [First administrator account](https://www.keycloak.org/server/bootstrap-admin-recovery)
 
@@ -399,7 +399,7 @@ Put the example configuration in conf/keycloak.conf and adapt the values. Supply
 # conf/keycloak.conf
 db=postgres
 db-url=jdbc:postgresql://db.internal.example:5432/keycloak
-hostname=https://192.168.10.21:8443
+hostname=https://192.168.10.20:8443
 https-port=8443
 https-certificate-file=/etc/identity/tls/server.crt
 https-certificate-key-file=/etc/identity/tls/server.key
@@ -423,7 +423,7 @@ Start setup from the extracted package to open the Library wizard in a browser. 
 
 Enter the destinations, then go to **Connection**. Enter the Library HTTPS address and full identity issuer including its realm. Generate a local certificate for the Library address or supply a valid matching certificate and private key.
 
-**Enter the IP example in the wizard.** Set **Library HTTPS address** to `https://192.168.10.20:9443`, **Listen address** to `0.0.0.0` for Office computers on the LAN, and **Port** to `9443`. Office connects to `https://192.168.10.20:9443`. Set **Identity issuer** to `https://192.168.10.21:8443/realms/belge-library` and **Realm** to `belge-library`. **Local certificate** generates a Library certificate covering its IP. An imported certificate must include the IP as an **IP address** SAN. The identity service’s certificate must cover its own address.
+**Enter the IP example in the wizard.** Set **Library HTTPS address** to `https://192.168.10.20:9443`, **Listen address** to `0.0.0.0` for Office computers on the LAN, and **Port** to `9443`. Office connects to `https://192.168.10.20:9443`. Set **Identity issuer** to `https://192.168.10.20:8443/realms/belge-library` and **Realm** to `belge-library`. **Local certificate** generates a Library certificate covering its IP. An imported certificate must include the IP as an **IP address** SAN. The identity service’s certificate must cover its own address.
 
 **Do this**
 
@@ -493,9 +493,9 @@ Open `https://SERVER:PORT/manage/` and sign in with the first Library administra
 
 ```powershell
 Test-NetConnection 192.168.10.20 -Port 9443
-Test-NetConnection 192.168.10.21 -Port 8443
+Test-NetConnection 192.168.10.20 -Port 8443
 Invoke-RestMethod 'https://192.168.10.20:9443/_library/ready'
-Invoke-RestMethod 'https://192.168.10.21:8443/realms/belge-library/.well-known/openid-configuration' | Select-Object -ExpandProperty issuer
+Invoke-RestMethod 'https://192.168.10.20:8443/realms/belge-library/.well-known/openid-configuration' | Select-Object -ExpandProperty issuer
 ```
 
 **Firewall and certificate.** Replace `192.168.10.0/24` with your actual LAN subnet. Run the Windows firewall command in administrator PowerShell on the Library server only. Use the Linux command only if the server uses UFW. If port `8443` needs a rule on the identity server, apply the equivalent rule on that server and port. Calculate the `BelgeSecure-Library-Root.crt` fingerprint with one of the commands below, compare it with the management screen and add only the public root certificate to the trust store.
@@ -722,31 +722,31 @@ Ce guide s’adresse à la personne chargée d’installer un nouveau serveur Li
 
 ### 1. Préparer les adresses, les comptes et les dossiers
 
-Déterminez quel ordinateur hébergera Library et lequel exécutera Office. Vérifiez que vous pouvez vous connecter comme administrateur du serveur et accéder à la console d’identité. Gardez à portée de main les deux adresses HTTPS complètes et les dossiers prévus pour l’installation.
+Installez Library et le service d’identité sur le même ordinateur. Les exemples Windows et Linux de ce manuel utilisent un seul serveur. Préparez l’accès administrateur et les dossiers d’installation. Office peut se connecter depuis le serveur ou depuis un autre poste du réseau.
 
 **Un nom de domaine public est facultatif.** Library utilise un service d’identité distinct pour la connexion et la MFA. Cette version utilise le composant Keycloak. Le `realm` regroupe les comptes et les paramètres de connexion réservés à Library.
 
 1. **Trouvez l’adresse IPv4 locale du serveur.** Sous Windows, exécutez `ipconfig /all` et repérez l’adresse IPv4, la passerelle par défaut et l’adresse physique de l’interface Ethernet ou Wi-Fi active. Sous Linux, utilisez `ip -br -4 addr show up` pour l’adresse, `ip route show default` pour trouver l’interface et `ip link show INTERFACE` pour son adresse MAC. Écartez les interfaces virtuelles et VPN. Depuis un autre poste, `127.0.0.1` pointe vers ce poste lui-même.
 2. **Réservez l’adresse.** Dans le routeur ou le serveur DHCP, ouvrez **Réservation DHCP** ou **Bail statique**, puis associez l’adresse IP à l’adresse MAC de cette interface. Si l’administration réseau a fourni une IP statique, utilisez-la. Reconnectez le serveur et vérifiez que son IPv4 reste identique.
-3. **Notez les deux adresses.** Les services peuvent partager la même IP sur un même serveur, avec des ports distincts. Sur deux serveurs, chacun utilise son IP fixe. Adaptez les exemples ci-dessous.
+3. **Notez les deux adresses.** L’adresse IP et le nom DNS ci-dessous sont des exemples. Utilisez l’adresse IP locale fixe ou le nom DNS de votre serveur dans les deux adresses. Library écoute sur le port `9443` et le service d’identité sur le port `8443`. Si vous choisissez deux serveurs, utilisez l’adresse propre à chaque service.
 
 | Configuration | Adresse HTTPS de Library | Émetteur d’identité |
 | --- | --- | --- |
-| Nom DNS | `https://library.example:9443` | `https://id.example/realms/belge-library` |
-| IP privée | `https://192.168.10.20:9443` | `https://192.168.10.21:8443/realms/belge-library` |
+| Un serveur · IP privée | `https://192.168.10.20:9443` | `https://192.168.10.20:8443/realms/belge-library` |
+| Un serveur · nom DNS | `https://library.example:9443` | `https://library.example:8443/realms/belge-library` |
 
 
 L’administrateur du serveur installe Library et l’administrateur du service d’identité prépare le domaine d’identité. Le premier administrateur Library est un utilisateur de ce domaine. Le programme d’installation crée les deux comptes de service Windows. Sous Linux, préparez un compte de service sans privilèges.
 
 Choisissez des destinations nouvelles et séparées pour le programme, la configuration, le catalogue local, les clés protégées et les sauvegardes. Sous Windows, préférez le chemin ProgramData proposé ou un dossier parent NTFS local protégé contre l’écriture des utilisateurs standard. Gardez le catalogue en local. Vérifiez la version du service d’identité dans `identity/policy-provider/manifest.json`. Placez le JAR fourni dans `providers/` et les thèmes dans `themes/`, puis reconstruisez ou redémarrez Keycloak selon votre installation. [Guide des extensions Keycloak](https://www.keycloak.org/server/configuration-provider)
 
-Si le service d’identité est encore à installer, préparez un service distinct avec une base de données persistante, une adresse HTTPS et un premier compte d’administration. Vérifiez l’accès à la console d’administration avant de passer à Library. [Installation de Keycloak](https://www.keycloak.org/server/configuration) · [Installation en conteneur](https://www.keycloak.org/server/containers)
+Si le service d’identité est encore à installer, installez-le sur le serveur Library avec une base de données persistante, une adresse HTTPS et un premier compte d’administration. Vérifiez l’accès à la console d’administration avant de passer à Library. [Installation de Keycloak](https://www.keycloak.org/server/configuration) · [Installation en conteneur](https://www.keycloak.org/server/containers)
 
 **Marche à suivre**
 
 Dans le dossier de téléchargement, exécutez `Get-FileHash .\BelgeSecure-Library-0.1.0-Alpha1-Windows-x64.zip -Algorithm SHA256` sous Windows ou `sha256sum BelgeSecure-Library-0.1.0-Alpha1-Linux-x64.tar.gz` sous Linux. Comparez au fichier correspondant dans SHA256SUMS.txt. Demandez l’adresse de la console d’identité, les droits de création d’un realm et le certificat racine public si nécessaire.
 
-Pour un nouveau service Linux, adaptez l’exemple ci-dessous. Préparez une base PostgreSQL persistante et vide ainsi qu’un compte limité à cette base. Connectez-vous en tant qu’administrateur du service sur https://192.168.10.21:8443/admin/.
+Pour un nouveau service Linux, adaptez l’exemple ci-dessous. Préparez une base PostgreSQL persistante et vide ainsi qu’un compte limité à cette base. Connectez-vous en tant qu’administrateur du service sur https://192.168.10.20:8443/admin/.
 
 Adaptez cet exemple dans conf/keycloak.conf. Fournissez les paramètres de connexion à la base via l’environnement protégé du service. Après installation de l’extension et des thèmes, compilez et lancez le service. `KC_DB_USERNAME` / `KC_DB_PASSWORD`. [Premier compte administrateur](https://www.keycloak.org/server/bootstrap-admin-recovery)
 
@@ -754,7 +754,7 @@ Adaptez cet exemple dans conf/keycloak.conf. Fournissez les paramètres de conne
 # conf/keycloak.conf
 db=postgres
 db-url=jdbc:postgresql://db.internal.example:5432/keycloak
-hostname=https://192.168.10.21:8443
+hostname=https://192.168.10.20:8443
 https-port=8443
 https-certificate-file=/etc/identity/tls/server.crt
 https-certificate-key-file=/etc/identity/tls/server.key
@@ -778,7 +778,7 @@ Lancez l’installation depuis le dossier extrait pour ouvrir l’assistant Libr
 
 Choisissez les dossiers puis ouvrez **Connexion**. Saisissez les adresses HTTPS de Library et du domaine du service d’identité. Générez un certificat local couvrant l’adresse Library ou importez le certificat correspondant et sa clé privée.
 
-**Exemple IP dans l’assistant.** Indiquez `https://192.168.10.20:9443` pour l’adresse HTTPS de Library, `0.0.0.0` pour l’adresse d’écoute sur le réseau local et `9443` pour le port. Office se connecte à `https://192.168.10.20:9443`. L’émetteur d’identité est `https://192.168.10.21:8443/realms/belge-library` et le realm `belge-library`. Le certificat local de Library couvre son IP. Un certificat importé doit contenir l’IP en tant qu’**adresse IP** dans le SAN. Le certificat du service d’identité couvre sa propre adresse.
+**Exemple IP dans l’assistant.** Indiquez `https://192.168.10.20:9443` pour l’adresse HTTPS de Library, `0.0.0.0` pour l’adresse d’écoute sur le réseau local et `9443` pour le port. Office se connecte à `https://192.168.10.20:9443`. L’émetteur d’identité est `https://192.168.10.20:8443/realms/belge-library` et le realm `belge-library`. Le certificat local de Library couvre son IP. Un certificat importé doit contenir l’IP en tant qu’**adresse IP** dans le SAN. Le certificat du service d’identité couvre sa propre adresse.
 
 **Marche à suivre**
 
@@ -844,9 +844,9 @@ Ouvrez `https://SERVEUR:PORT/manage/` avec le premier compte Library. Vérifiez 
 
 ```powershell
 Test-NetConnection 192.168.10.20 -Port 9443
-Test-NetConnection 192.168.10.21 -Port 8443
+Test-NetConnection 192.168.10.20 -Port 8443
 Invoke-RestMethod 'https://192.168.10.20:9443/_library/ready'
-Invoke-RestMethod 'https://192.168.10.21:8443/realms/belge-library/.well-known/openid-configuration' | Select-Object -ExpandProperty issuer
+Invoke-RestMethod 'https://192.168.10.20:8443/realms/belge-library/.well-known/openid-configuration' | Select-Object -ExpandProperty issuer
 ```
 
 **Pare-feu et certificat.** Remplacez `192.168.10.0/24` par le sous-réseau local réel. Exécutez la commande Windows dans PowerShell administrateur sur le serveur Library. Sous Linux, utilisez la commande proposée si le serveur utilise UFW. Si nécessaire, appliquez la règle équivalente sur le serveur d’identité pour son port `8443`. Calculez l’empreinte de `BelgeSecure-Library-Root.crt`, comparez-la à celle de l’écran d’administration, puis ajoutez uniquement le certificat public au magasin de confiance.
@@ -1073,31 +1073,31 @@ Deze handleiding is bedoeld voor de beheerder die een nieuwe Library installeert
 
 ### 1. Bereid de server voor
 
-Bepaal welke computer Library zal hosten en op welke computer Office draait. Controleer of u kunt aanmelden als serverbeheerder en toegang hebt tot de identiteitsconsole. Houd beide volledige HTTPS-adressen en de gekozen installatiemappen bij de hand.
+Installeer Library en de identiteitsdienst op dezelfde computer. De Windows- en Linux-voorbeelden in deze handleiding gebruiken één server. Zorg voor beheerderstoegang en kies de installatiemappen. Office kan verbinding maken vanaf de server of vanaf een andere computer in het netwerk.
 
 **Een publieke domeinnaam is optioneel.** Library gebruikt een aparte identiteitsdienst voor aanmelding en MFA. In deze versie is dat Keycloak. Een `realm` omvat de eigen gebruikers en aanmeldinstellingen van Library binnen die dienst.
 
 1. **Zoek het lokale IPv4-adres van de server.** Voer op Windows `ipconfig /all` uit en lees het IPv4-adres, de standaardgateway en het fysieke adres van de actieve Ethernet- of wifi-adapter. Gebruik op Linux `ip -br -4 addr show up` voor het IP-adres, `ip route show default` voor de interface en `ip link show INTERFACE` voor het MAC-adres. Sla virtuele en VPN-adapters over. Op een andere pc verwijst `127.0.0.1` naar die pc zelf.
 2. **Reserveer het adres.** Open op de router of DHCP-server **DHCP-reservering** of **Statische lease** en koppel de IP aan het MAC-adres. Gebruik het vaste adres dat uw netwerkbeheerder eventueel heeft toegewezen. Maak opnieuw verbinding en controleer of hetzelfde IPv4-adres terugkomt.
-3. **Noteer beide adressen.** Op één server kunnen de diensten dezelfde IP gebruiken met verschillende poorten. Op twee servers gebruikt u twee vaste adressen. Pas de voorbeelden aan uw netwerk aan.
+3. **Noteer beide adressen.** Het IP-adres en de DNS-naam hieronder zijn voorbeelden. Gebruik in beide adressen het vaste lokale IP-adres of de DNS-naam van uw server. Library luistert op poort `9443` en de identiteitsdienst op poort `8443`. Kiest u voor twee servers, gebruik dan het eigen adres van elke dienst.
 
 | Opstelling | HTTPS-adres van Library | Identiteitsuitgever |
 | --- | --- | --- |
-| DNS-naam | `https://library.example:9443` | `https://id.example/realms/belge-library` |
-| Privé-IP | `https://192.168.10.20:9443` | `https://192.168.10.21:8443/realms/belge-library` |
+| Eén server · privé-IP | `https://192.168.10.20:9443` | `https://192.168.10.20:8443/realms/belge-library` |
+| Eén server · DNS-naam | `https://library.example:9443` | `https://library.example:8443/realms/belge-library` |
 
 
 De serverbeheerder installeert Library. De beheerder van de identiteitsdienst maakt het identiteitsrealm klaar. De eerste Library-beheerder is een gebruiker in dat realm. Setup maakt de twee Windows-serviceaccounts aan. Voor Linux maakt u vooraf een serviceaccount zonder beheerdersrechten.
 
 Kies afzonderlijke nieuwe locaties voor programma, configuratie, lokale catalogus, beschermde sleutels en back-ups. Gebruik op Windows het voorgestelde ProgramData-pad of een map op lokaal NTFS waar gewone gebruikers geen schrijfrechten hebben. De catalogus blijft lokaal. Controleer de versie van de identiteitsdienst in `identity/policy-provider/manifest.json`. Plaats de meegeleverde JAR in `providers/` en de thema’s in `themes/`. Bouw Keycloak opnieuw of herstart volgens uw installatiemethode. [Keycloak-uitbreidingen](https://www.keycloak.org/server/configuration-provider)
 
-Installeert u de identiteitsdienst voor het eerst, maak er dan een aparte dienst van met een permanente databank, een HTTPS-adres en een eerste beheerder van de identiteitsdienst. Controleer of u de beheerconsole kunt openen voordat u Library installeert. [Keycloak installeren](https://www.keycloak.org/server/configuration) · [Installatie in een container](https://www.keycloak.org/server/containers)
+Installeert u de identiteitsdienst voor het eerst, installeer die dan op de Library-server met een permanente databank, een HTTPS-adres en een eerste beheerder van de identiteitsdienst. Controleer of u de beheerconsole kunt openen voordat u Library installeert. [Keycloak installeren](https://www.keycloak.org/server/configuration) · [Installatie in een container](https://www.keycloak.org/server/containers)
 
 **Zo voert u dit uit**
 
 Voer in de downloadmap `Get-FileHash .\BelgeSecure-Library-0.1.0-Alpha1-Windows-x64.zip -Algorithm SHA256` uit op Windows of `sha256sum BelgeSecure-Library-0.1.0-Alpha1-Linux-x64.tar.gz` op Linux. Vergelijk met de bijbehorende regel in SHA256SUMS.txt. Vraag het adres van de beheerconsole, rechten om een realm te maken en zo nodig het openbare rootcertificaat.
 
-Pas het voorbeeld hieronder aan voor een nieuwe Linux-identiteitsdienst. Voorzie een lege permanente PostgreSQL-database en een account dat alleen die database mag gebruiken. Controleer uw beheerdersaanmelding op https://192.168.10.21:8443/admin/.
+Pas het voorbeeld hieronder aan voor een nieuwe Linux-identiteitsdienst. Voorzie een lege permanente PostgreSQL-database en een account dat alleen die database mag gebruiken. Controleer uw beheerdersaanmelding op https://192.168.10.20:8443/admin/.
 
 Pas het voorbeeld in conf/keycloak.conf aan. Geef de databasereferenties door via de beveiligde serviceomgeving. Bouw en start de dienst nadat extensie en thema’s op hun plaats staan. `KC_DB_USERNAME` / `KC_DB_PASSWORD`. [Eerste beheerdersaccount](https://www.keycloak.org/server/bootstrap-admin-recovery)
 
@@ -1105,7 +1105,7 @@ Pas het voorbeeld in conf/keycloak.conf aan. Geef de databasereferenties door vi
 # conf/keycloak.conf
 db=postgres
 db-url=jdbc:postgresql://db.internal.example:5432/keycloak
-hostname=https://192.168.10.21:8443
+hostname=https://192.168.10.20:8443
 https-port=8443
 https-certificate-file=/etc/identity/tls/server.crt
 https-certificate-key-file=/etc/identity/tls/server.key
@@ -1129,7 +1129,7 @@ Start de installatie vanuit de uitgepakte map. De Library-wizard opent in de bro
 
 Vul de mappen in. Geef bij **Verbinding** het HTTPS-adres van Library en de volledige identiteitsuitgever met het realm op. Laat een lokaal certificaat voor het adres maken of importeer een passend certificaat met privésleutel.
 
-**IP-voorbeeld in de wizard.** Gebruik `https://192.168.10.20:9443` als HTTPS-adres van Library, `0.0.0.0` als luisteradres voor Office op het lokale netwerk en `9443` als poort. Office verbindt met `https://192.168.10.20:9443`. De identiteitsuitgever is `https://192.168.10.21:8443/realms/belge-library` en het realm `belge-library`. Een lokaal certificaat dekt de Library-IP. Een geïmporteerd certificaat moet de IP als **IP-adres** in de SAN opnemen. Het certificaat van de identiteitsdienst moet haar eigen adres dekken.
+**IP-voorbeeld in de wizard.** Gebruik `https://192.168.10.20:9443` als HTTPS-adres van Library, `0.0.0.0` als luisteradres voor Office op het lokale netwerk en `9443` als poort. Office verbindt met `https://192.168.10.20:9443`. De identiteitsuitgever is `https://192.168.10.20:8443/realms/belge-library` en het realm `belge-library`. Een lokaal certificaat dekt de Library-IP. Een geïmporteerd certificaat moet de IP als **IP-adres** in de SAN opnemen. Het certificaat van de identiteitsdienst moet haar eigen adres dekken.
 
 **Zo voert u dit uit**
 
@@ -1195,9 +1195,9 @@ Open `https://SERVER:POORT/manage/` en meld u aan met de eerste Library-beheerde
 
 ```powershell
 Test-NetConnection 192.168.10.20 -Port 9443
-Test-NetConnection 192.168.10.21 -Port 8443
+Test-NetConnection 192.168.10.20 -Port 8443
 Invoke-RestMethod 'https://192.168.10.20:9443/_library/ready'
-Invoke-RestMethod 'https://192.168.10.21:8443/realms/belge-library/.well-known/openid-configuration' | Select-Object -ExpandProperty issuer
+Invoke-RestMethod 'https://192.168.10.20:8443/realms/belge-library/.well-known/openid-configuration' | Select-Object -ExpandProperty issuer
 ```
 
 **Firewall en certificaat.** Vervang `192.168.10.0/24` door uw werkelijke lokale subnet. Voer de Windows-regel uit als beheerder op de Library-server. Gebruik op Linux de opdracht alleen als de server UFW gebruikt. Pas indien nodig de overeenkomstige regel op de identiteitsserver toe voor poort `8443`. Bereken de vingerafdruk van `BelgeSecure-Library-Root.crt`, vergelijk die met het beheerscherm en voeg alleen het openbare rootcertificaat toe aan het vertrouwensarchief.
@@ -1424,31 +1424,31 @@ Dieses Handbuch richtet sich an die Administration einer neuen Library. Für die
 
 ### 1. Adressen, Konten und Speicher vorbereiten
 
-Legen Sie fest, welcher Rechner Library bereitstellt und auf welchem Office läuft. Prüfen Sie Ihren Administratorzugang zum Server und zur Identitätskonsole. Halten Sie beide vollständigen HTTPS-Adressen und die ausgewählten Installationsordner bereit.
+Installieren Sie Library und den Identitätsdienst auf demselben Rechner. Die Windows- und Linux-Beispiele in diesem Handbuch verwenden einen Server. Bereiten Sie den Administratorzugang und die Installationsordner vor. Office kann sich vom Server oder von einem anderen Rechner im Netzwerk aus verbinden.
 
 **Eine öffentliche Domain ist optional.** Library verwendet einen getrennten Identitätsdienst für Anmeldung und MFA. In dieser Version ist das Keycloak. Ein `Realm` ist der eigene Bereich für Library-Konten und Anmeldeeinstellungen in diesem Dienst.
 
 1. **Ermitteln Sie die LAN-IPv4-Adresse des Servers.** Führen Sie unter Windows `ipconfig /all` aus und lesen Sie IPv4-Adresse, Standardgateway und physische Adresse des aktiven Ethernet- oder WLAN-Adapters ab. Nutzen Sie unter Linux `ip -br -4 addr show up` für die Adresse, `ip route show default` für die Schnittstelle und `ip link show SCHNITTSTELLE` für deren MAC-Adresse. Überspringen Sie virtuelle und VPN-Adapter. Auf einem anderen Rechner verweist `127.0.0.1` auf diesen Rechner selbst.
 2. **Reservieren Sie die Adresse.** Öffnen Sie im Router oder DHCP-Server **DHCP-Reservierung** oder **Statische Zuordnung** und verknüpfen Sie IP- und MAC-Adresse. Wurde eine statische IP-Adresse vom Netzwerkteam vergeben, verwenden Sie diese. Verbinden Sie den Server neu und prüfen Sie, ob dieselbe IPv4-Adresse angezeigt wird.
-3. **Notieren Sie beide Adressen.** Auf demselben Server können die Dienste dieselbe IP mit unterschiedlichen Ports verwenden. Auf getrennten Servern gilt die jeweilige feste IP. Ersetzen Sie die Beispielwerte durch Ihre Netzwerkadressen.
+3. **Notieren Sie beide Adressen.** Die IP-Adresse und der DNS-Name unten sind Beispiele. Verwenden Sie in beiden Adressen die feste lokale IP-Adresse oder den DNS-Namen Ihres Servers. Library verwendet Port `9443`, der Identitätsdienst Port `8443`. Wenn Sie zwei Server einsetzen, verwenden Sie die jeweilige Adresse des Dienstes.
 
 | Variante | Library-HTTPS-Adresse | Identitätsaussteller |
 | --- | --- | --- |
-| DNS-Name | `https://library.example:9443` | `https://id.example/realms/belge-library` |
-| Private IP | `https://192.168.10.20:9443` | `https://192.168.10.21:8443/realms/belge-library` |
+| Ein Server · private IP | `https://192.168.10.20:9443` | `https://192.168.10.20:8443/realms/belge-library` |
+| Ein Server · DNS-Name | `https://library.example:9443` | `https://library.example:8443/realms/belge-library` |
 
 
 Die Serveradministration richtet Library ein, die Administration des Identitätsdienstes den Realm. Das erste Library-Administratorkonto ist ein Benutzer dieses Realms. Das Setup erstellt zwei Windows-Dienstkonten. Unter Linux wird ein eigenes Dienstkonto ohne Administratorrechte vorbereitet.
 
 Wählen Sie getrennte neue Ziele für Programm, Konfiguration, lokalen Katalog, geschützte Schlüssel und Sicherungen. Verwenden Sie unter Windows den vorgeschlagenen ProgramData-Pfad oder einen lokalen NTFS-Ordner ohne Schreibzugriff für Standardbenutzer. Der Katalog bleibt lokal. Prüfen Sie die Version des Identitätsdienstes in `identity/policy-provider/manifest.json`. Legen Sie die mitgelieferte JAR-Datei in `providers/` und die Themes in `themes/` ab. Bauen Sie Keycloak neu oder starten Sie es entsprechend Ihrer Installation neu. [Keycloak-Provider einrichten](https://www.keycloak.org/server/configuration-provider)
 
-Falls der Identitätsdienst noch fehlt, richten Sie es als eigenen Dienst mit dauerhafter Datenbank, HTTPS-Adresse und einem ersten Administratorkonto des Identitätsdienstes ein. Prüfen Sie den Zugriff auf die Administrationskonsole, bevor Sie Library einrichten. [Keycloak installieren](https://www.keycloak.org/server/configuration) · [Container-Installation](https://www.keycloak.org/server/containers)
+Falls der Identitätsdienst noch fehlt, installieren Sie ihn auf dem Library-Server mit dauerhafter Datenbank, HTTPS-Adresse und einem ersten Administratorkonto des Identitätsdienstes ein. Prüfen Sie den Zugriff auf die Administrationskonsole, bevor Sie Library einrichten. [Keycloak installieren](https://www.keycloak.org/server/configuration) · [Container-Installation](https://www.keycloak.org/server/containers)
 
 **Vorgehen**
 
 Führen Sie im Download-Ordner `Get-FileHash .\BelgeSecure-Library-0.1.0-Alpha1-Windows-x64.zip -Algorithm SHA256` unter Windows oder `sha256sum BelgeSecure-Library-0.1.0-Alpha1-Linux-x64.tar.gz` unter Linux aus. Vergleichen Sie den Wert mit der passenden Zeile in SHA256SUMS.txt. Erfragen Sie Konsolenadresse, Realm-Erstellungsrecht und bei Bedarf das öffentliche Stammzertifikat des Identitätsdienstes.
 
-Passen Sie das Beispiel für einen neuen Linux-Dienst an. Legen Sie eine leere dauerhafte PostgreSQL-Datenbank und ein darauf beschränktes Konto an. Prüfen Sie die Administratoranmeldung unter https://192.168.10.21:8443/admin/.
+Passen Sie das Beispiel für einen neuen Linux-Dienst an. Legen Sie eine leere dauerhafte PostgreSQL-Datenbank und ein darauf beschränktes Konto an. Prüfen Sie die Administratoranmeldung unter https://192.168.10.20:8443/admin/.
 
 Passen Sie das Beispiel in conf/keycloak.conf an. Setzen Sie die Datenbank-Zugangsdaten über die geschützte Dienstumgebung. Bauen und starten Sie den Dienst nach der Installation von Erweiterung und Themes. `KC_DB_USERNAME` / `KC_DB_PASSWORD`. [Erstes Administratorkonto](https://www.keycloak.org/server/bootstrap-admin-recovery)
 
@@ -1456,7 +1456,7 @@ Passen Sie das Beispiel in conf/keycloak.conf an. Setzen Sie die Datenbank-Zugan
 # conf/keycloak.conf
 db=postgres
 db-url=jdbc:postgresql://db.internal.example:5432/keycloak
-hostname=https://192.168.10.21:8443
+hostname=https://192.168.10.20:8443
 https-port=8443
 https-certificate-file=/etc/identity/tls/server.crt
 https-certificate-key-file=/etc/identity/tls/server.key
@@ -1480,7 +1480,7 @@ Starten Sie die Installation aus dem entpackten Ordner. Der Library-Assistent ö
 
 Geben Sie die Speicherziele an. Tragen Sie unter **Verbindung** die Library-Adresse und den vollständigen HTTPS-Aussteller einschließlich Realm des Identitätsdienstes ein. Erzeugen Sie ein lokales Zertifikat für die Library-Adresse oder importieren Sie ein passendes Zertifikat mit privatem Schlüssel.
 
-**IP-Beispiel im Assistenten.** Tragen Sie `https://192.168.10.20:9443` als Library-HTTPS-Adresse, `0.0.0.0` als Listen-Adresse für Office-Rechner im LAN und `9443` als Port ein. Office verbindet sich mit `https://192.168.10.20:9443`. Der Identitätsaussteller lautet `https://192.168.10.21:8443/realms/belge-library`, der Realm `belge-library`. Das lokale Zertifikat deckt die Library-IP ab. Bei einem importierten Zertifikat muss die IP als **IP-Adresse** im SAN enthalten sein. Das Zertifikat des Identitätsdienstes muss dessen eigene Adresse abdecken.
+**IP-Beispiel im Assistenten.** Tragen Sie `https://192.168.10.20:9443` als Library-HTTPS-Adresse, `0.0.0.0` als Listen-Adresse für Office-Rechner im LAN und `9443` als Port ein. Office verbindet sich mit `https://192.168.10.20:9443`. Der Identitätsaussteller lautet `https://192.168.10.20:8443/realms/belge-library`, der Realm `belge-library`. Das lokale Zertifikat deckt die Library-IP ab. Bei einem importierten Zertifikat muss die IP als **IP-Adresse** im SAN enthalten sein. Das Zertifikat des Identitätsdienstes muss dessen eigene Adresse abdecken.
 
 **Vorgehen**
 
@@ -1546,9 +1546,9 @@ Prüfen Sie die Angaben und laden Sie `BelgeSecure-Library-Connection.json` heru
 
 ```powershell
 Test-NetConnection 192.168.10.20 -Port 9443
-Test-NetConnection 192.168.10.21 -Port 8443
+Test-NetConnection 192.168.10.20 -Port 8443
 Invoke-RestMethod 'https://192.168.10.20:9443/_library/ready'
-Invoke-RestMethod 'https://192.168.10.21:8443/realms/belge-library/.well-known/openid-configuration' | Select-Object -ExpandProperty issuer
+Invoke-RestMethod 'https://192.168.10.20:8443/realms/belge-library/.well-known/openid-configuration' | Select-Object -ExpandProperty issuer
 ```
 
 **Firewall und Zertifikat.** Ersetzen Sie `192.168.10.0/24` durch Ihr tatsächliches lokales Subnetz. Führen Sie die Windows-Regel in einer PowerShell als Administrator auf dem Library-Server aus. Verwenden Sie den Linux-Befehl, wenn der Server UFW einsetzt. Falls nötig, richten Sie auf dem Identitätsserver die entsprechende Regel für Port `8443` ein. Berechnen Sie den Fingerabdruck von `BelgeSecure-Library-Root.crt`, vergleichen Sie ihn mit der Verwaltungsoberfläche und fügen Sie nur das öffentliche Stammzertifikat zum Vertrauensspeicher hinzu.

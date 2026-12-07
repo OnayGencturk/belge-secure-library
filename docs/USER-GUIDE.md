@@ -48,7 +48,11 @@ Live simultaneous co-editing and direct cloud-storage API connectors are not inc
 
 ### Mevcut çalışan başka bir bilgisayardan bağlanır
 
-1. Yeni bilgisayarda ağ ve sertifika kontrollerini yapın. JSON’daki beş değeri Office’e girin.
+Tek sunuculu kurulumda Library ve kimlik hizmeti aynı IP’yi kullanır. Library portu `9443`, kimlik hizmetinin portu `8443`. Bu IP yalnızca örnektir. Bağlanırken yöneticinizin verdiği gerçek adresleri kullanın.
+
+`https://192.168.10.20:9443` · `https://192.168.10.20:8443/realms/belge-library`
+
+1. Office bilgisayarında iki adrese de erişebildiğinizi ve HTTPS sertifikalarının güvenilir olduğunu kontrol edin. Yöneticinizin verdiği `BelgeSecure-Library-Connection.json` dosyasını Not Defteri’nde açıp beş değeri Office’e girin.
 2. Aynı kurum hesabıyla giriş yapın. Mevcut kuruluş üyeliği ve alan rolleri hesabınıza bağlıdır. Giriş politikası yeni bilgisayarda MFA isteyebilir.
 3. Office’e dönüp yetkili olduğunuz alanın göründüğünü kontrol edin. Görünmüyorsa yöneticiden etkin hesabınızı, kuruluş üyeliğinizi ve alan rolünü kontrol etmesini isteyin.
 
@@ -102,7 +106,11 @@ For the initial connection, follow the Office steps in the installation handbook
 
 ### An existing employee connects from another computer
 
-1. Check the network and certificates on the new computer. Enter the five JSON values in Office.
+In a single-server setup, Library and the identity service share an IP address. Library uses port `9443` and the identity service uses port `8443`. This IP address is an example. Use the actual addresses provided by your administrator.
+
+`https://192.168.10.20:9443` · `https://192.168.10.20:8443/realms/belge-library`
+
+1. On the Office computer, check that both addresses are reachable and their HTTPS certificates are trusted. Open the `BelgeSecure-Library-Connection.json` file from your administrator in Notepad and enter the five values in Office.
 2. Sign in with the same account. Existing membership and area roles follow the account. The sign-in policy may ask for MFA on the new computer.
 3. Back in Office, check that your area is listed. If it is missing, ask your administrator to check your active account, organisation membership and area role.
 
@@ -156,7 +164,11 @@ Pour la première connexion, suivez les étapes Office du manuel d’installatio
 
 ### Un collaborateur se connecte depuis un autre poste
 
-1. Vérifiez le réseau et les certificats sur le nouveau poste. Saisissez les cinq valeurs du JSON dans Office.
+Avec un seul serveur, Library et le service d’identité partagent la même adresse IP. Library utilise le port `9443` et le service d’identité le port `8443`. Cette adresse IP est donnée à titre d’exemple. Utilisez les adresses réelles fournies par votre administrateur.
+
+`https://192.168.10.20:9443` · `https://192.168.10.20:8443/realms/belge-library`
+
+1. Depuis le poste Office, vérifiez que les deux adresses sont accessibles et que leurs certificats HTTPS sont approuvés. Ouvrez dans le Bloc-notes le fichier `BelgeSecure-Library-Connection.json` fourni par votre administrateur, puis saisissez ses cinq valeurs dans Office.
 2. Connectez-vous avec le même compte. L’appartenance et les rôles restent associés au compte. La politique peut demander une MFA sur le nouveau poste.
 3. Vérifiez que l’espace est visible. S’il manque, faites contrôler l’activation du compte, l’appartenance à l’organisation et le rôle dans cet espace.
 
@@ -210,7 +222,11 @@ Volg voor de eerste verbinding de Office-stappen in de installatiehandleiding. [
 
 ### Een bestaande medewerker verbindt een andere computer
 
-1. Controleer het netwerk en de certificaten op de nieuwe computer. Vul de vijf waarden uit de JSON in Office in.
+Bij een installatie op één server delen Library en de identiteitsdienst hetzelfde IP-adres. Library gebruikt poort `9443` en de identiteitsdienst poort `8443`. Dit IP-adres is een voorbeeld. Gebruik de werkelijke adressen die uw beheerder heeft opgegeven.
+
+`https://192.168.10.20:9443` · `https://192.168.10.20:8443/realms/belge-library`
+
+1. Controleer vanaf de Office-computer of beide adressen bereikbaar zijn en of hun HTTPS-certificaten worden vertrouwd. Open het bestand `BelgeSecure-Library-Connection.json` van uw beheerder in Kladblok en voer de vijf waarden in Office in.
 2. Meld u aan met hetzelfde account. Het lidmaatschap en de ruimterollen blijven bij dat account. Het beleid kan op de nieuwe computer MFA vragen.
 3. Controleer of uw ruimte zichtbaar is. Ontbreekt ze, laat dan het actieve account, lidmaatschap en uw ruimterol controleren.
 
@@ -264,7 +280,11 @@ Folgen Sie für die erste Verbindung den Office-Schritten im Installationshandbu
 
 ### Ein vorhandener Mitarbeiter verbindet einen anderen Computer
 
-1. Prüfen Sie Netzwerk und Zertifikate auf dem neuen Computer. Tragen Sie die fünf JSON-Werte in Office ein.
+Bei einer Installation auf einem Server nutzen Library und der Identitätsdienst dieselbe IP-Adresse. Library verwendet Port `9443` und der Identitätsdienst Port `8443`. Diese IP-Adresse ist ein Beispiel. Verwenden Sie die tatsächlichen Adressen, die Sie von Ihrer Administration erhalten haben.
+
+`https://192.168.10.20:9443` · `https://192.168.10.20:8443/realms/belge-library`
+
+1. Prüfen Sie vom Office-Rechner aus, ob beide Adressen erreichbar sind und ob ihren HTTPS-Zertifikaten vertraut wird. Öffnen Sie die von Ihrer Administration bereitgestellte Datei `BelgeSecure-Library-Connection.json` im Editor und tragen Sie die fünf Werte in Office ein.
 2. Melden Sie sich mit demselben Konto an. Bestehende Mitgliedschaften und Bereichsrollen gelten für das Konto weiter. Die Richtlinie kann auf dem neuen Computer MFA verlangen.
 3. Prüfen Sie, ob der Bereich angezeigt wird. Fehlt er, lassen Sie das aktive Konto, die Mitgliedschaft und die Bereichsrolle prüfen.
 
