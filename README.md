@@ -2,7 +2,7 @@
 
 <img src="docs/images/library-logo.png" width="88" alt="Belge Secure Library">
 
-**Library server setup** · [Windows and Linux deployment guide](docs/INSTALLATION.md) · [Download availability](https://www.belgesecureoffice.com/download/). The public Library server installer is not available yet.
+**Library server setup** · [Windows and Linux deployment guide](docs/INSTALLATION.md) · [Download Alpha 1 for Windows and Linux x64](https://github.com/OnayGencturk/belge-secure-library/releases/tag/v0.1.0-alpha.1).
 
 **Protect your team's documents. Keep your data on a server you control.**
 
@@ -94,7 +94,7 @@ With an organisation-hosted Keycloak deployment, user accounts and authenticatio
 
 [Windows and Linux server deployment guide](docs/INSTALLATION.md) · English, Türkçe, Français, Nederlands (BE), Deutsch.
 
-The guide covers server preparation, trusted HTTPS, Keycloak, MFA, encrypted storage, the first Office connection and recovery planning. The public server installer is not yet available.
+The guide covers server preparation, trusted HTTPS, Keycloak, MFA, encrypted storage, the first Office connection and recovery planning. The [Alpha 1 release](https://github.com/OnayGencturk/belge-secure-library/releases/tag/v0.1.0-alpha.1) provides Windows and Linux x64 archives and SHA-256 checksums.
 
 Library is a separate server product in development. The current Office and Encryptor beta installers do not include a Library server installer. Deployment requires an administrator, supported storage permissions, HTTPS trust, identity configuration, protected keys and an independent backup/recovery plan.
 
