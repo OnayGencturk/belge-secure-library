@@ -19,6 +19,13 @@ Bring personal workspaces, shared libraries and project sub-libraries together, 
 
 </details>
 
+## Library guides
+
+- [Installation Handbook](docs/INSTALLATION-HANDBOOK.md) covers Windows and Linux server setup, the first Office connection and backup verification.
+- [User Guide](docs/USER-GUIDE.md) covers day-to-day access, working from another computer, and Notes and PDF AutoSave during a connection interruption.
+
+Both guides include illustrated instructions in English, Türkçe, Français, Nederlands (BE) and Deutsch.
+
 [Open the illustrated Library guide](docs/STEP-BY-STEP.md) to save from Office, review encrypted revisions, restore a backup, and set up MFA, roles and storage. Available in English, Türkçe, Français, Nederlands (BE) and Deutsch.
 
 ## A space for each kind of work
